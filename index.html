@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K.F.K. Snickeri — Hantverk utan kompromiss</title>
+    <meta name="description" content="Skräddarsydda snickerier sedan 2008. Butiksinredning, privata hem, kontor och enstycksmöbler. Carl Malmsten-utbildade hantverkare.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪵</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --hvit: #FAF9F7;
+            --krem: #F0EDE6;
+            --tre: #8C6D4F;
+            --kull: #1A1814;
+            --gra: #6B6560;
+            --lys-gra: #E5E0D8;
+            --gull: #C4A35A;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            background: var(--hvit);
+            color: var(--kull);
+            line-height: 1.6;
+        }
+        img { max-width: 100%; height: auto; display: block; }
+        a { color: inherit; text-decoration: none; }
+
+        /* NAVBAR */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 20px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(250, 249, 247, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--lys-gra);
+        }
+        .nav-logo {
+            font-family: 'DM Mono', monospace;
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 14px;
+            color: var(--gra);
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--kull); }
+        .nav-cta {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            padding: 12px 24px;
+            border: 1px solid var(--kull);
+            transition: all 0.3s;
+        }
+        .nav-cta:hover { background: var(--kull); color: var(--hvit); }
+
+        /* MOBILE MENU */
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--kull);
+            transition: all 0.3s;
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        @media (max-width: 900px) {
+            .nav { padding: 16px 24px; }
+            .nav-links, .nav-cta { display: none; }
+            .nav-toggle { display: flex; }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--hvit);
+                padding: 32px 24px;
+                gap: 24px;
+                border-bottom: 1px solid var(--lys-gra);
+                animation: slideDown 0.3s ease;
+            }
+            .nav-cta.active {
+                display: inline-block;
+                position: absolute;
+                top: calc(100% + 140px);
+                left: 24px;
+                animation: slideDown 0.3s ease;
+            }
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding-top: 80px;
+        }
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px 48px;
+        }
+        .hero-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: var(--gull);
+            margin-bottom: 24px;
+        }
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 5vw, 72px);
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .hero-text {
+            font-size: 17px;
+            color: var(--gra);
+            max-width: 440px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            padding: 16px 32px;
+            border: 1px solid var(--kull);
+            transition: all 0.3s;
+            align-self: flex-start;
+        }
+        .hero-btn:hover { background: var(--kull); color: var(--hvit); }
+        .hero-image {
+            position: relative;
+            background: var(--krem);
+            overflow: hidden;
+        }
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-content { padding: 60px 24px; order: 2; }
+            .hero-image { height: 50vh; order: 1; }
+        }
+
+        /* KLIENTER */
+        .clients {
+            padding: 32px 48px;
+            background: var(--krem);
+            border-top: 1px solid var(--lys-gra);
+            border-bottom: 1px solid var(--lys-gra);
+        }
+        .clients-inner {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px 48px;
+        }
+        .clients-inner span {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: var(--gra);
+        }
+
+        /* SEKSJON */
+        .section {
+            padding: 120px 48px;
+        }
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: var(--gull);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .section-title em { font-style: italic; }
+
+        @media (max-width: 768px) {
+            .section { padding: 80px 24px; }
+        }
+
+        /* FEATURED */
+        .featured {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+        .featured-image {
+            background: var(--krem);
+            overflow: hidden;
+        }
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .featured-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            background: var(--krem);
+        }
+        .featured-content p {
+            font-size: 17px;
+            color: var(--gra);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .featured-quote {
+            margin-top: 40px;
+            padding: 32px;
+            background: var(--hvit);
+            border-left: 3px solid var(--tre);
+        }
+        .featured-quote p {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: var(--kull);
+            margin-bottom: 16px;
+        }
+        .featured-quote cite {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.15em;
+            color: var(--gra);
+        }
+
+        @media (max-width: 900px) {
+            .featured { grid-template-columns: 1fr; }
+            .featured-image { height: 400px; }
+            .featured-content { padding: 60px 24px; }
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding: 80px 48px;
+            background: var(--hvit);
+            border-top: 1px solid var(--lys-gra);
+            border-bottom: 1px solid var(--lys-gra);
+        }
+        .stat { text-align: center; }
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-style: italic;
+            color: var(--tre);
+            line-height: 1;
+            margin-bottom: 12px;
+        }
+        .stat-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: var(--gra);
+        }
+
+        @media (max-width: 900px) {
+            .stats { grid-template-columns: repeat(2, 1fr); padding: 60px 24px; }
+        }
+        @media (max-width: 500px) {
+            .stats { grid-template-columns: 1fr; }
+        }
+
+        /* SERVICES */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            margin-top: 60px;
+        }
+        .service {
+            padding: 40px 32px;
+            background: var(--krem);
+            border: 1px solid var(--lys-gra);
+            transition: all 0.3s;
+        }
+        .service:hover {
+            background: var(--hvit);
+            border-color: var(--tre);
+            transform: translateY(-4px);
+        }
+        .service-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-style: italic;
+            color: var(--tre);
+            margin-bottom: 20px;
+        }
+        .service h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .service p {
+            font-size: 14px;
+            color: var(--gra);
+            line-height: 1.7;
+        }
+
+        @media (max-width: 1100px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+
+        /* PROJECTS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+        .project {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .project img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .project:hover img { transform: scale(1.05); }
+        .project-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 24px;
+            background: linear-gradient(to top, rgba(26,24,20,0.9), transparent);
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+        .project:hover .project-overlay { transform: translateY(0); }
+        .project-cat {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            color: var(--gull);
+            margin-bottom: 8px;
+        }
+        .project-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: var(--hvit);
+        }
+        .project.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+        .project.large img {
+            aspect-ratio: auto;
+            height: 100%;
+        }
+
+        /* Fix gap issue - make right column images taller */
+        .projects-grid {
+            grid-auto-rows: 1fr;
+        }
+        .projects-grid .project:not(.large) img {
+            height: 100%;
+            aspect-ratio: auto;
+        }
+
+        @media (max-width: 900px) {
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .project.large { grid-column: span 1; grid-row: span 1; }
+            .project.large img { aspect-ratio: 4/3; }
+        }
+        @media (max-width: 600px) {
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+
+        /* TESTIMONIALS */
+        .testimonials {
+            padding: 120px 48px;
+            background: var(--krem);
+            text-align: center;
+        }
+        .testimonial-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 3vw, 32px);
+            font-style: italic;
+            line-height: 1.6;
+            color: var(--kull);
+            max-width: 800px;
+            margin: 40px auto 32px;
+        }
+        .testimonial-author {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            color: var(--gra);
+        }
+
+        /* PROCESS */
+        .process {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--kull);
+            color: var(--hvit);
+        }
+        .process-content {
+            padding: 100px 80px;
+        }
+        .process-content .section-label { color: var(--gull); }
+        .process-content .section-title { color: var(--hvit); }
+        .process-steps { margin-top: 60px; }
+        .process-step {
+            display: grid;
+            grid-template-columns: 60px 1fr;
+            gap: 24px;
+            padding: 32px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .process-step:last-child { border-bottom: none; }
+        .process-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-style: italic;
+            color: var(--gull);
+        }
+        .process-step h4 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .process-step p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+        }
+        .process-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width: 900px) {
+            .process { grid-template-columns: 1fr; }
+            .process-content { padding: 60px 24px; }
+            .process-image { height: 400px; }
+        }
+
+        /* CONTACT */
+        .contact { background: var(--krem); }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+        }
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        .contact-info > p {
+            font-size: 16px;
+            color: var(--gra);
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+        .contact-details p {
+            font-size: 15px;
+            color: var(--gra);
+            margin-bottom: 12px;
+        }
+        .contact-details a {
+            color: var(--kull);
+            transition: color 0.3s;
+        }
+        .contact-details a:hover { color: var(--tre); }
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .contact-form .full { grid-column: span 2; }
+        .contact-form input,
+        .contact-form select,
+        .contact-form textarea {
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            padding: 16px;
+            border: 1px solid var(--lys-gra);
+            background: var(--hvit);
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form select:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--tre);
+        }
+        .contact-form textarea { min-height: 140px; resize: vertical; }
+        .contact-form button {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+            padding: 16px 32px;
+            border: 1px solid var(--kull);
+            background: var(--kull);
+            color: var(--hvit);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .contact-form button:hover {
+            background: transparent;
+            color: var(--kull);
+        }
+
+        @media (max-width: 900px) {
+            .contact-grid { grid-template-columns: 1fr; gap: 60px; }
+            .contact-form { grid-template-columns: 1fr; }
+            .contact-form .full { grid-column: span 1; }
+        }
+
+        /* INSTAGRAM */
+        .instagram {
+            padding: 100px 48px;
+            text-align: center;
+        }
+        .instagram-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-top: 48px;
+        }
+        .instagram-item {
+            aspect-ratio: 1;
+            overflow: hidden;
+        }
+        .instagram-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .instagram-item:hover img { transform: scale(1.1); }
+        .instagram-link {
+            display: inline-block;
+            margin-top: 48px;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--gra);
+            transition: color 0.3s;
+        }
+        .instagram-link:hover { color: var(--kull); }
+
+        @media (max-width: 900px) {
+            .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 60px 48px 40px;
+            background: var(--kull);
+            color: var(--hvit);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+        .footer-logo {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            margin-bottom: 16px;
+        }
+        .footer-grid p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+        .footer-title {
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            color: var(--gull);
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .footer-links a {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--hvit); }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 12px;
+            color: rgba(255,255,255,0.4);
+        }
+        .footer-bottom a { color: var(--gull); }
+
+        /* SCROLL ANIMATIONS */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 24, 20, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            cursor: zoom-out;
+        }
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            transform: scale(0.95);
+            transition: transform 0.3s;
+        }
+        .lightbox.active img {
+            transform: scale(1);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            font-family: 'DM Mono', monospace;
+            font-size: 14px;
+            color: var(--hvit);
+            cursor: pointer;
+        }
+
+        /* SMOOTH SCROLL */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media (max-width: 900px) {
+            footer { padding: 48px 24px 32px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+        }
+        @media (max-width: 500px) {
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close">✕ STÄNG</span>
+        <img src="" alt="">
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">K.F.K. SNICKERI</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#projekt">Projekt</a></li>
+            <li><a href="#om">Om oss</a></li>
+            <li><a href="#tjanster">Tjänster</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+        <a href="#kontakt" class="nav-cta" id="navCta">Starta ett projekt →</a>
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label fade-in">SEDAN 2008 · SOLLENTUNA</p>
+            <h1 class="hero-title fade-in">Hantverk utan kompromiss</h1>
+            <p class="hero-text fade-in">Skräddarsydda snickerier för butiker, hem och restauranger. Varje stycke är unikt — inget är maskinproducerat. Alla tre grundare utbildade vid Carl Malmstens snickarskola.</p>
+            <a href="#kontakt" class="hero-btn fade-in">Starta ett projekt →</a>
+        </div>
+        <div class="hero-image fade-in-right">
+            <img src="images/kfk-3.jpg" alt="KFK Snickeri kök" loading="lazy">
+        </div>
+    </section>
+
+    <!-- KLIENTER -->
+    <div class="clients">
+        <div class="clients-inner">
+            <span>BYREDO</span>
+            <span>TOTEME</span>
+            <span>NK STOCKHOLM</span>
+            <span>ENGELBERT STRAUSS</span>
+            <span>CHRISTIAN HALLERÖD</span>
+            <span>LOUISE LILJENCRANTZ</span>
+        </div>
+    </div>
+
+    <!-- FEATURED -->
+    <section class="featured" id="om">
+        <div class="featured-image fade-in-left">
+            <img src="images/kfk-5.jpg" alt="KFK möbeldetalj" loading="lazy">
+        </div>
+        <div class="featured-content">
+            <p class="section-label fade-in">OM OSS</p>
+            <h2 class="section-title fade-in">Tre snickare.<br><em>En filosofi.</em></h2>
+            <p>K.F.K. Snickeri grundades 2008 av Kalle Kemppainen, Jonas Fernaeus och Magnus Karlsson — alla utbildade på Carl Malmstens snickarskola, Nordens mest prestigefyllda utbildning inom finsnickeri.</p>
+            <p>Från ett industrihus i Sollentuna levererar vi skräddarsydda snickerier till världens mest krävande kunder. Byredo, Toteme, NK — och privatpersoner som vill ha det bästa.</p>
+            <div class="featured-quote">
+                <p>"KFK snickeri är svensk snickarkonst på toppnivå. I en tid när vi söker det unika och hållbara är KFK en stark inspiratör."</p>
+                <cite>— RESIDENCE MAGAZINE</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats">
+        <div class="stat fade-in">
+            <p class="stat-number">2008</p>
+            <p class="stat-label">GRUNDAT</p>
+        </div>
+        <div class="stat fade-in">
+            <p class="stat-number">11</p>
+            <p class="stat-label">HANTVERKARE</p>
+        </div>
+        <div class="stat fade-in">
+            <p class="stat-number">15+</p>
+            <p class="stat-label">ÅRS ERFARENHET</p>
+        </div>
+        <div class="stat fade-in">
+            <p class="stat-number">346</p>
+            <p class="stat-label">INSTAGRAM-PROJEKT</p>
+        </div>
+    </div>
+
+    <!-- TJENESTER -->
+    <section class="section" id="tjanster">
+        <p class="section-label fade-in">TJÄNSTER</p>
+        <h2 class="section-title fade-in">Vad vi gör</h2>
+        <div class="services-grid">
+            <div class="service fade-in">
+                <p class="service-num">01</p>
+                <h3>Butiksinredning</h3>
+                <p>Kompletta shopfit-lösningar för modebutiker, showrooms och retailkedjor. Byredo, Toteme och NK är bland referenserna.</p>
+            </div>
+            <div class="service">
+                <p class="service-num">02</p>
+                <h3>Privata hem</h3>
+                <p>Skräddarsydda inredningslösningar — garderober, kök, bibliotek och unika speciallösningar för det unika hemmet.</p>
+            </div>
+            <div class="service">
+                <p class="service-num">03</p>
+                <h3>Kontor & restauranger</h3>
+                <p>Funktionella och vackra lösningar för kontors- och restaurangmiljöer som kräver det lilla extra.</p>
+            </div>
+            <div class="service">
+                <p class="service-num">04</p>
+                <h3>Enstycksmöbler</h3>
+                <p>Unika möbler producerade som enstycken. Från skisser till färdigt objekt — allt är one-off.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROSJEKTER -->
+    <section class="section" id="projekt" style="background: var(--krem);">
+        <p class="section-label fade-in">PROJEKT</p>
+        <h2 class="section-title fade-in">Utvalda arbeten</h2>
+        <div class="projects-grid">
+            <div class="project large">
+                <img src="images/kfk-9.jpg" alt="Matsal Stockholm">
+                <div class="project-overlay">
+                    <p class="project-cat">PRIVATA HEM</p>
+                    <p class="project-name">Matsal Stockholm</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="images/kfk-1.jpg" alt="Kök i valnöt & marmor">
+                <div class="project-overlay">
+                    <p class="project-cat">PRIVATA HEM</p>
+                    <p class="project-name">Kök i valnöt & marmor</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="images/kfk-7.jpg" alt="Garderob i valnöt">
+                <div class="project-overlay">
+                    <p class="project-cat">PRIVATA HEM</p>
+                    <p class="project-name">Garderob i valnöt</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="images/kfk-2.jpg" alt="Köksö med barkrakker">
+                <div class="project-overlay">
+                    <p class="project-cat">PRIVATA HEM</p>
+                    <p class="project-name">Köksö med barkrakker</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="images/kfk-11.jpg" alt="Matsal med konst">
+                <div class="project-overlay">
+                    <p class="project-cat">PRIVATA HEM</p>
+                    <p class="project-name">Matsal med konst</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="images/kfk-17.jpg" alt="Restaurang Stockholm">
+                <div class="project-overlay">
+                    <p class="project-cat">RESTAURANGER</p>
+                    <p class="project-name">Restaurang Stockholm</p>
+                </div>
+            </div>
+            <div class="project">
+                <img src="images/kfk-4.jpg" alt="Hyllsystem i valnöt">
+                <div class="project-overlay">
+                    <p class="project-cat">PRIVATA HEM</p>
+                    <p class="project-name">Hyllsystem i valnöt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testimonials">
+        <p class="section-label fade-in">KUNDRÖSTER</p>
+        <h2 class="section-title fade-in">Vad våra kunder säger</h2>
+        <p class="testimonial-text fade-in">"KFK levererade långt över förväntan. Kvaliteten är exceptionell och detaljarbetet visar på äkta hantverksskicklighet."</p>
+        <p class="testimonial-author fade-in">— CHRISTIAN HALLERÖD, ARKITEKT</p>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+        <div class="process-content">
+            <p class="section-label fade-in">PROCESS</p>
+            <h2 class="section-title fade-in">Hur vi arbetar</h2>
+            <div class="process-steps">
+                <div class="process-step">
+                    <p class="process-num">01</p>
+                    <div>
+                        <h4>Samtal</h4>
+                        <p>Vi börjar alltid med ett samtal. Vad vill du uppnå? Vilken känsla ska rummet förmedla?</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <p class="process-num">02</p>
+                    <div>
+                        <h4>Skiss & ritning</h4>
+                        <p>Från idé till detaljerade ritningar. Vi arbetar nära arkitekter och formgivare.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <p class="process-num">03</p>
+                    <div>
+                        <h4>Hantverk</h4>
+                        <p>I vårt verksted i Sollentuna tar vi fram varje stycke för hand.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <p class="process-num">04</p>
+                    <div>
+                        <h4>Installation</h4>
+                        <p>Vi levererar och installerar själva — till Stockholm, London eller Dubai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="process-image fade-in-right">
+            <img src="images/hand-plane.jpg" alt="Snickare i arbete" loading="lazy">
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section contact" id="kontakt">
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <p class="section-label">KONTAKT</p>
+                <h2>Starta ett projekt.</h2>
+                <p>Vi tar emot förfrågningar från butiker, arkitekter, formgivare och privatpersoner.</p>
+                <div class="contact-details">
+                    <p><strong>K.F.K. Snickeri AB</strong><br>Bergkällavägen 23<br>192 79 Sollentuna</p>
+                    <p><a href="tel:+4684104178">+46 8 410 417 85</a></p>
+                    <p><a href="mailto:info@kfksnickeri.se">info@kfksnickeri.se</a></p>
+                    <p><a href="https://instagram.com/kfksnickeri" target="_blank">@kfksnickeri</a></p>
+                </div>
+            </div>
+            <form class="contact-form fade-in-right" onsubmit="event.preventDefault(); alert('Tack! Vi återkommer inom kort.'); this.reset();">
+                <input type="text" placeholder="Namn *" required>
+                <input type="text" placeholder="Företag">
+                <input type="email" placeholder="E-post *" class="full" required>
+                <input type="tel" placeholder="Telefon">
+                <select>
+                    <option value="" disabled selected>Typ av projekt</option>
+                    <option>Butiksinredning</option>
+                    <option>Privathem</option>
+                    <option>Kontor & restaurang</option>
+                    <option>Enstycksmöbel</option>
+                    <option>Annat</option>
+                </select>
+                <textarea placeholder="Beskriv ditt projekt..." class="full"></textarea>
+                <button type="submit">Skicka förfrågan →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section class="instagram">
+        <p class="section-label fade-in">INSTAGRAM</p>
+        <h2 class="section-title fade-in">@kfksnickeri</h2>
+        <div class="instagram-grid">
+            <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-item">
+                <img src="images/kfk-12.jpg" alt="Instagram">
+            </a>
+            <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-item">
+                <img src="images/kfk-13.jpg" alt="Instagram">
+            </a>
+            <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-item">
+                <img src="images/kfk-14.jpg" alt="Instagram">
+            </a>
+            <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-item">
+                <img src="images/kfk-15.jpg" alt="Instagram">
+            </a>
+            <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-item">
+                <img src="images/kfk-16.jpg" alt="Instagram">
+            </a>
+            <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-item">
+                <img src="images/kfk-18.jpg" alt="Instagram">
+            </a>
+        </div>
+        <a href="https://instagram.com/kfksnickeri" target="_blank" class="instagram-link">Följ oss på Instagram →</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <p class="footer-logo">K.F.K. SNICKERI AB</p>
+                <p>Skräddarsydda snickerier sedan 2008.<br>Carl Malmsten-utbildade hantverkare.</p>
+            </div>
+            <div>
+                <p class="footer-title">NAVIGERING</p>
+                <div class="footer-links">
+                    <a href="#projekt">Projekt</a>
+                    <a href="#om">Om oss</a>
+                    <a href="#tjanster">Tjänster</a>
+                    <a href="#kontakt">Kontakt</a>
+                </div>
+            </div>
+            <div>
+                <p class="footer-title">KONTAKT</p>
+                <div class="footer-links">
+                    <a href="tel:+4684104178">+46 8 410 417 85</a>
+                    <a href="mailto:info@kfksnickeri.se">info@kfksnickeri.se</a>
+                </div>
+            </div>
+            <div>
+                <p class="footer-title">ADRESS</p>
+                <p>Bergkällavägen 23<br>192 79 Sollentuna<br>Sverige</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Build by <a href="https://sagabuild.com" target="_blank">Saga</a> Sagabuild.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+        const navCta = document.getElementById('navCta');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            navCta.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                navCta.classList.remove('active');
+            });
+        });
+
+        // Scroll animations with Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+
+        document.querySelectorAll('.project img').forEach(img => {
+            img.style.cursor = 'zoom-in';
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(250, 249, 247, 0.98)';
+                nav.style.boxShadow = '0 1px 0 var(--lys-gra)';
+            } else {
+                nav.style.background = 'rgba(250, 249, 247, 0.95)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
